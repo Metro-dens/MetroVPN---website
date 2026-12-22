@@ -1,0 +1,298 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import WolfHero from '../components/WolfHero.astro';
+import NetworkMatrix from '../components/NetworkMatrix.astro';
+import PricingSection from '../components/PricingSection.astro';
+import FaqAccordion from '../components/FaqAccordion.astro';
+import { FAQ_ITEMS } from '../data/faq';
+import { LINKS } from '../data/links';
+import { withBase } from '../utils/url';
+---
+
+<BaseLayout
+  title="Metro Dens VPN — High-Speed Singapore VPN for Dialog, Mobitel, SLT & Hutch"
+  description="Unrestricted Singapore VLESS, Trojan & ECH tunnels engineered for Sri Lankan ISP packages. Instant 24/7 Telegram & WhatsApp bot delivery from Rs. 150."
+  isHome={true}
+  canonicalPath="/"
+>
+  <WolfHero />
+
+  <main id="site-content" class="site-content">
+    <!-- 00 // TELEMETRY & TRUST STRIP -->
+    <section class="section section--tight section--no-border" aria-label="Infrastructure highlights">
+      <div class="container">
+        <div class="metrics-grid">
+          <div class="metric-cell">
+            <div class="metric-value">SG-01 / SG-02</div>
+            <div class="metric-label">Singapore Low-Latency Nodes</div>
+          </div>
+          <div class="metric-cell">
+            <div class="metric-value">&lt; 60 SEC</div>
+            <div class="metric-label">Automated 24/7 Bot Key Delivery</div>
+          </div>
+          <div class="metric-cell">
+            <div class="metric-value">5 ISPs</div>
+            <div class="metric-label">Dialog &middot; Mobitel &middot; SLT &middot; Hutch &middot; Airtel</div>
+          </div>
+          <div class="metric-cell">
+            <div class="metric-value">Rs. 150</div>
+            <div class="metric-label">Plans Starting From 100 GB / 30 Days</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01 // SUPPORTED NETWORKS -->
+    <section id="networks" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">01 // NETWORK COMPATIBILITY</span>
+          <h2 class="heading-lg">Engineered for Every Major Sri Lankan Package.</h2>
+          <p class="lead">
+            Pick your SIM or router package — our bots automatically provision the exact protocol,
+            transport, and SNI tuned for zero Anytime Data deduction.
+          </p>
+        </div>
+
+        <NetworkMatrix idPrefix="home-net" />
+
+        <div style="margin-top: 28px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;">
+          <p style="font-size: 13.5px; color: var(--text-muted);">
+            Tip: On Dialog TikTok, activate <strong style="color: var(--text-primary);">Rs. 297</strong> or
+            <strong style="color: var(--text-primary);">Rs. 997</strong> (unlimited) — Dialog caps Rs. 277 at 15 GB.
+          </p>
+          <a href={withBase('/networks')} class="btn btn--outline btn--sm" id="home-full-networks-link">
+            Full Compatibility Matrix &rarr;
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 // PLANS & PRICING -->
+    <section id="pricing" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">02 // PLANS &amp; PRICING</span>
+          <h2 class="heading-lg">Simple Local Pricing. No Hidden Fees.</h2>
+          <p class="lead">
+            Pay via any Sri Lankan bank transfer or eZ Cash directly inside our Telegram or WhatsApp
+            bot and get your personal config within a minute.
+          </p>
+        </div>
+
+        <PricingSection idPrefix="home-pricing" />
+      </div>
+    </section>
+
+    <!-- 03 // 3-STEP ACTIVATION -->
+    <section id="how-it-works" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">03 // 3-STEP ACTIVATION</span>
+          <h2 class="heading-lg">From Zero to Connected in Under a Minute.</h2>
+        </div>
+
+        <div class="steps-grid">
+          <article class="surface-card">
+            <div class="step-num">01 // PICK YOUR ISP &amp; PLAN</div>
+            <h3 class="heading-md">Choose Network in Bot</h3>
+            <p style="margin-top: 10px; color: var(--text-secondary); font-size: 14.5px;">
+              Open our Telegram Bot ({LINKS.telegramBotHandle}) or WhatsApp Bot, pick your SIM or
+              router package (Dialog, Mobitel, SLT, Hutch, or Airtel), and select a data or Unlimited
+              VIP plan.
+            </p>
+          </article>
+
+          <article class="surface-card">
+            <div class="step-num">02 // UPLOAD PAYMENT SLIP</div>
+            <h3 class="heading-md">Fast Local Verification</h3>
+            <p style="margin-top: 10px; color: var(--text-secondary); font-size: 14.5px;">
+              Complete a quick Sri Lankan bank transfer or eZ Cash payment and send your receipt
+              screenshot straight into the bot chat.
+            </p>
+          </article>
+
+          <article class="surface-card">
+            <div class="step-num">03 // TAP &amp; CONNECT</div>
+            <h3 class="heading-md">Instant Key Delivery</h3>
+            <p style="margin-top: 10px; color: var(--text-secondary); font-size: 14.5px;">
+              Receive your personal config immediately — one-tap <code class="mono text-crimson">.mv</code>
+              file for MetroVPN Android, or V2Box / Streisand URI plus automated iOS IPv6 profile for
+              Mobitel Zoom.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 // CLIENT ECOSYSTEM & OFFICIAL APP -->
+    <section id="apps" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">04 // CLIENT ECOSYSTEM</span>
+          <h2 class="heading-lg">Built for Android, iOS, Windows &amp; Routers.</h2>
+        </div>
+
+        <div class="split-grid">
+          <article class="surface-card surface-card--featured" style="display: flex; flex-direction: column; justify-content: space-between; gap: 24px;">
+            <div>
+              <span class="eyebrow" style="margin-bottom: 10px;">OFFICIAL ANDROID APP &middot; v{LINKS.androidAppVersion}</span>
+              <h3 class="heading-lg" style="font-size: clamp(22px, 2.8vw, 30px);">MetroVPN for Android</h3>
+              <p style="margin-top: 12px; color: var(--text-secondary); font-size: 15px;">
+                Purpose-built Android client designed specifically around Metro Dens infrastructure —
+                no manual copy-pasting or broken TLS flags.
+              </p>
+              <ul class="plan-features">
+                <li>One-tap <code class="mono text-crimson">.mv</code> config import directly from Telegram or WhatsApp</li>
+                <li>Strict TLS peer-cert validation (<code class="mono">vcn</code>) without insecure bypass toggles</li>
+                <li>Live latency check, real-time usage telemetry, and per-app split tunneling</li>
+              </ul>
+            </div>
+
+            <div class="btn-group">
+              <a href={withBase('/download')} class="btn btn--primary" id="home-download-apk-btn">
+                Download Apps &rarr;
+              </a>
+              <a href={withBase('/setup')} class="btn btn--outline" id="home-setup-guide-btn">
+                Setup Guides
+              </a>
+            </div>
+          </article>
+
+          <div style="display: grid; gap: 18px;">
+            <article class="surface-card">
+              <span class="eyebrow" style="margin-bottom: 8px;">IPHONE &amp; IPAD (IOS)</span>
+              <h3 class="heading-md">V2Box &amp; Streisand Ready</h3>
+              <p style="margin-top: 8px; color: var(--text-secondary); font-size: 14px;">
+                Paid Mobitel Zoom iOS orders include a private one-time Safari
+                <code class="mono">.mobileconfig</code> IPv6 profile. Enable
+                <strong style="color: var(--text-primary);">Include All Networks</strong> so Apple
+                Push notifications arrive even on zero-balance SIMs.
+              </p>
+            </article>
+
+            <article class="surface-card">
+              <span class="eyebrow" style="margin-bottom: 8px;">WINDOWS &middot; MACOS &middot; ROUTERS</span>
+              <h3 class="heading-md">v2rayN, Hiddify &amp; OpenWrt</h3>
+              <p style="margin-top: 8px; color: var(--text-secondary); font-size: 14px;">
+                Run high-throughput SLT Fiber or Dialog 4G Router configs on desktop PCs, laptops,
+                and Passwall / V2Ray home routers for low-ping gaming and 4K streaming.
+              </p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 // WHY METRO DENS -->
+    <section id="architecture" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">05 // INFRASTRUCTURE</span>
+          <h2 class="heading-lg">Why Serious Users Stay on Metro Dens.</h2>
+        </div>
+
+        <div class="two-col-grid">
+          <article class="surface-card">
+            <span class="eyebrow" style="margin-bottom: 8px;">LOW-PING ROUTING</span>
+            <h3 class="heading-md">Dual Singapore Nodes (SG-01 &amp; SG-02)</h3>
+            <p style="margin-top: 8px; color: var(--text-secondary); font-size: 14.5px;">
+              Hosted on premium Singapore datacenters (Linode SG2 &amp; AWS Lightsail SG) with direct
+              subsea routing to Sri Lanka for fast page loads, smooth gaming, and 4K playback.
+            </p>
+          </article>
+
+          <article class="surface-card">
+            <span class="eyebrow" style="margin-bottom: 8px;">MODERN CORE</span>
+            <h3 class="heading-md">Xray VLESS, Trojan &amp; Native ECH</h3>
+            <p style="margin-top: 8px; color: var(--text-secondary); font-size: 14.5px;">
+              Continuously tested against Sri Lankan ISP DPI changes — combining WebSocket TLS,
+              direct TCP TLS, Cloudflare IPv6, and native ECH stealth tunnels.
+            </p>
+          </article>
+
+          <article class="surface-card">
+            <span class="eyebrow" style="margin-bottom: 8px;">PRIVACY &amp; ISOLATION</span>
+            <h3 class="heading-md">Individual Keys &amp; Zero Browsing Logs</h3>
+            <p style="margin-top: 8px; color: var(--text-secondary); font-size: 14.5px;">
+              Every subscriber receives an isolated UUID with real-time quota/expiry webhook alerts
+              and zero browsing history logging.
+            </p>
+          </article>
+
+          <article class="surface-card">
+            <span class="eyebrow" style="margin-bottom: 8px;">VERIFIED TRACK RECORD</span>
+            <h3 class="heading-md">Public Payment Proof &amp; Local Support</h3>
+            <p style="margin-top: 8px; color: var(--text-secondary); font-size: 14.5px;">
+              Check verified customer orders daily on
+              <a href={LINKS.proofChannel} target="_blank" rel="noopener noreferrer" class="text-crimson mono">
+                {LINKS.proofChannelHandle}
+              </a>
+              and get fast Sri Lankan admin help via
+              <a href={LINKS.adminSupport} target="_blank" rel="noopener noreferrer" class="text-crimson mono">
+                {LINKS.adminSupportHandle}
+              </a>.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 // FAQ -->
+    <section id="faq" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">06 // COMMON QUESTIONS</span>
+          <h2 class="heading-lg">Straight Answers Before You Order.</h2>
+        </div>
+
+        <FaqAccordion items={FAQ_ITEMS} />
+      </div>
+    </section>
+
+    <!-- 07 // FINAL CTA -->
+    <section class="section">
+      <div class="container">
+        <div class="cta-banner">
+          <div style="max-width: 560px;">
+            <span class="eyebrow">START IN 60 SECONDS</span>
+            <h2 class="heading-lg">Ready to Go Unrestricted?</h2>
+            <p style="margin-top: 10px; color: var(--text-secondary);">
+              Pick your network inside our Telegram or WhatsApp bot and activate a Singapore tunnel
+              starting from Rs. 150.
+            </p>
+          </div>
+          <div class="btn-group">
+            <a
+              href={LINKS.telegramBot}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn--primary"
+              id="home-final-tg-btn"
+            >
+              Start Telegram Bot
+            </a>
+            <a
+              href={LINKS.whatsappBot}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn--crimson"
+              id="home-final-wa-btn"
+            >
+              Start WhatsApp Bot
+            </a>
+            <a
+              href={LINKS.proofChannel}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn--outline"
+              id="home-final-proof-btn"
+            >
+              View Paid Proofs
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</BaseLayout>

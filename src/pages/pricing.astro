@@ -1,0 +1,68 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PricingSection from '../components/PricingSection.astro';
+import FaqAccordion from '../components/FaqAccordion.astro';
+import { FAQ_ITEMS } from '../data/faq';
+import { LINKS } from '../data/links';
+---
+
+<BaseLayout
+  title="Plans & Pricing — Metro Dens VPN"
+  description="Affordable Sri Lankan VPN plans from Rs. 150 (100 GB) to Unlimited VIP (Rs. 450/month or Rs. 3,000/year). Pay via Sri Lankan bank transfer or eZ Cash."
+  canonicalPath="/pricing"
+>
+  <main class="subpage-main">
+    <section class="section section--no-border">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">02 // PLANS &amp; PRICING</span>
+          <h1 class="heading-xl">Transparent Local Pricing.</h1>
+          <p class="lead">
+            Every plan includes Singapore low-latency routing and full access to our Sri Lankan
+            ISP bypass suite — Dialog, Mobitel, SLT Fiber, Hutch, and Airtel.
+          </p>
+        </div>
+
+        <PricingSection idPrefix="page-pricing" />
+
+        <div class="two-col-grid" style="margin-top: 40px;">
+          <article class="surface-card">
+            <span class="eyebrow" style="margin-bottom: 8px;">LOCAL PAYMENTS</span>
+            <h2 class="heading-md">Bank Transfer &amp; eZ Cash Accepted</h2>
+            <p style="margin-top: 8px; color: var(--text-secondary); font-size: 14.5px;">
+              All orders are processed via our automated Telegram Bot ({LINKS.telegramBotHandle})
+              and WhatsApp Bot ({LINKS.whatsappDisplay}). Upload your bank receipt right inside chat
+              for instant key generation.
+            </p>
+          </article>
+
+          <article class="surface-card">
+            <span class="eyebrow" style="margin-bottom: 8px;">VERIFIED DELIVERIES</span>
+            <h2 class="heading-md">Check Daily Paid Proofs</h2>
+            <p style="margin-top: 8px; color: var(--text-secondary); font-size: 14.5px;">
+              Browse verified customer receipts published automatically on
+              <a href={LINKS.proofChannel} target="_blank" rel="noopener noreferrer" class="text-crimson mono">
+                {LINKS.proofChannelHandle}
+              </a>
+              or contact
+              <a href={LINKS.adminSupport} target="_blank" rel="noopener noreferrer" class="text-crimson mono">
+                {LINKS.adminSupportHandle}
+              </a>
+              for custom multi-device / router setups.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">BILLING &amp; DELIVERY FAQ</span>
+          <h2 class="heading-lg">Before You Order</h2>
+        </div>
+        <FaqAccordion items={FAQ_ITEMS.slice(0, 4)} />
+      </div>
+    </section>
+  </main>
+</BaseLayout>

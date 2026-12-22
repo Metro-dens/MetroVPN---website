@@ -1,0 +1,382 @@
+---
+import '../styles/global.css';
+import { LINKS } from '../data/links';
+import { withBase } from '../utils/url';
+
+interface Props {
+  title: string;
+  description: string;
+  isHome?: boolean;
+  canonicalPath?: string;
+}
+
+const {
+  title,
+  description,
+  isHome = false,
+  canonicalPath = Astro.url.pathname,
+} = Astro.props;
+
+const siteBase = Astro.site?.toString() || 'https://metrodens.site';
+const canonicalUrl = new URL(withBase(canonicalPath), siteBase).toString();
+const currentPath = Astro.url.pathname.replace(/\/+$/, '') || '/';
+
+const NAV_ITEMS = [
+  { num: '01', label: 'HOME', href: withBase('/') },
+  { num: '02', label: 'PLANS & PRICING', href: withBase('/pricing') },
+  { num: '03', label: 'SUPPORTED NETWORKS', href: withBase('/networks') },
+  { num: '04', label: 'SETUP GUIDES', href: withBase('/setup') },
+  { num: '05', label: 'DOWNLOAD APPS', href: withBase('/download') },
+  { num: '06', label: 'SERVER STATUS', href: withBase('/status') },
+];
+---
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#000000" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={LINKS.brand} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+
+    <!-- Fonts: JetBrains Mono (UI/Hero/Data), Inter (Body), Noto Sans JP (Hero Ambient) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <header aria-label="Site navigation">
+      <a
+        href={isHome ? '#pricing' : withBase('/pricing')}
+        class="corner-btn corner-btn--left"
+        id="buy-vpn-btn"
+      >
+        Buy VPN
+      </a>
+
+      {!isHome && (
+        <a href={withBase('/')} class="subpage-brand-bar" id="subpage-home-link">
+          <span class="subpage-brand-mark">//</span>
+          <span>METRO DENS VPN</span>
+        </a>
+      )}
+
+      <button
+        type="button"
+        class="corner-btn corner-btn--right"
+        id="menu-btn"
+        aria-label="Open menu"
+        aria-expanded="false"
+        aria-controls="nav-drawer"
+      >
+        <svg
+          width="22"
+          height="22"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M3 5h18" />
+          <path d="M3 12h18" />
+          <path d="M3 19h18" />
+        </svg>
+      </button>
+    </header>
+
+    <!-- Full-screen Navigation Overlay Drawer -->
+    <nav
+      class="nav-drawer"
+      id="nav-drawer"
+      aria-label="Primary menu"
+      aria-hidden="true"
+    >
+      <button
+        type="button"
+        class="nav-drawer__close"
+        id="nav-drawer-close"
+        aria-label="Close menu"
+      >
+        <svg
+          width="20"
+          height="20"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M18 6L6 18" />
+          <path d="M6 6l12 12" />
+        </svg>
+      </button>
+
+      <ul class="nav-drawer__list">
+        {NAV_ITEMS.map((item) => {
+          const isCurrent = currentPath === (item.href.replace(/\/+$/, '') || '/');
+          return (
+            <li>
+              <a
+                href={item.href}
+                class="nav-drawer__link"
+                aria-current={isCurrent ? 'page' : undefined}
+              >
+                <span class="nav-drawer__num">{item.num}</span>
+                <span>{item.label}</span>
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+
+      <div class="nav-drawer__footer">
+        <div class="nav-drawer__channels">
+          <a
+            href={LINKS.telegramBot}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn--primary btn--sm"
+            id="drawer-tg-bot"
+          >
+            Telegram Bot
+          </a>
+          <a
+            href={LINKS.whatsappBot}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn--crimson btn--sm"
+            id="drawer-wa-bot"
+          >
+            WhatsApp Bot
+          </a>
+          <a
+            href={LINKS.proofChannel}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn--outline btn--sm"
+            id="drawer-proof-link"
+          >
+            Paid Proofs
+          </a>
+        </div>
+        <div class="nav-drawer__meta">
+          SINGAPORE SG-01 &amp; SG-02 // 24/7 AUTOMATED DELIVERY
+        </div>
+      </div>
+    </nav>
+
+    <slot />
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <a href={withBase('/')} class="footer-brand">METRO DENS VPN</a>
+            <p class="footer-desc">
+              Low-latency Singapore VLESS, Trojan &amp; ECH infrastructure engineered for
+              Dialog, Mobitel, SLT Fiber, Hutch &amp; Airtel packages across Sri Lanka.
+            </p>
+          </div>
+
+          <div>
+            <h2 class="footer-heading">Navigation</h2>
+            <ul class="footer-links">
+              <li><a href={withBase('/')}>Home</a></li>
+              <li><a href={withBase('/pricing')}>Plans &amp; Pricing</a></li>
+              <li><a href={withBase('/networks')}>Supported Networks</a></li>
+              <li><a href={withBase('/setup')}>Setup Guides</a></li>
+              <li><a href={withBase('/download')}>Download Apps</a></li>
+              <li><a href={withBase('/status')}>Server Status</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h2 class="footer-heading">Bots &amp; Legal</h2>
+            <ul class="footer-links">
+              <li>
+                <a href={LINKS.telegramBot} target="_blank" rel="noopener noreferrer">
+                  Telegram Bot ({LINKS.telegramBotHandle})
+                </a>
+              </li>
+              <li>
+                <a href={LINKS.whatsappBot} target="_blank" rel="noopener noreferrer">
+                  WhatsApp Bot ({LINKS.whatsappDisplay})
+                </a>
+              </li>
+              <li>
+                <a href={LINKS.proofChannel} target="_blank" rel="noopener noreferrer">
+                  Payment Proof ({LINKS.proofChannelHandle})
+                </a>
+              </li>
+              <li>
+                <a href={LINKS.adminSupport} target="_blank" rel="noopener noreferrer">
+                  Admin Support ({LINKS.adminSupportHandle})
+                </a>
+              </li>
+              <li><a href={withBase('/terms')}>Terms of Service</a></li>
+              <li><a href={withBase('/privacy')}>Privacy Policy</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <span>&copy; {new Date().getFullYear()} METRO DENS VPN — ALL RIGHTS RESERVED</span>
+          <span>SG-01 LINODE &middot; SG-02 AWS &middot; METRODENS.SITE</span>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Shared Instant Order Modal -->
+    <div
+      class="modal-backdrop"
+      id="order-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="order-modal-title"
+      aria-hidden="true"
+    >
+      <div class="modal-card">
+        <button type="button" class="modal-close" id="order-modal-close" aria-label="Close modal">
+          &times;
+        </button>
+        <span class="eyebrow">INSTANT BOT ACTIVATION</span>
+        <h2 class="heading-md" id="order-modal-title">Choose Your Order Channel</h2>
+        <p style="margin-top: 8px; color: var(--text-secondary); font-size: 14px;">
+          Select your preferred bot to complete Sri Lankan bank transfer or eZ Cash and receive your key automatically.
+        </p>
+
+        <div class="modal-plan-box">
+          <div>
+            <div class="mono" style="font-weight: 700; color: var(--text-primary);" id="modal-plan-name">
+              VIP Monthly (Unlimited)
+            </div>
+            <div class="mono" style="font-size: 12px; color: var(--text-muted);" id="modal-plan-duration">
+              30 Days &middot; All ISPs
+            </div>
+          </div>
+          <div class="mono text-crimson" style="font-size: 20px; font-weight: 800;" id="modal-plan-price">
+            Rs. 450
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <a
+            href={LINKS.telegramBot}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn--primary"
+            id="modal-tg-cta"
+          >
+            Order via Telegram Bot ({LINKS.telegramBotHandle})
+          </a>
+          <a
+            href={LINKS.whatsappBot}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn--crimson"
+            id="modal-wa-cta"
+          >
+            Order via WhatsApp Bot ({LINKS.whatsappDisplay})
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <script is:inline define:vars={{ waNumber: LINKS.whatsappNumber, tgBotUrl: LINKS.telegramBot }}>
+      (function () {
+        const menuBtn = document.getElementById('menu-btn');
+        const drawer = document.getElementById('nav-drawer');
+        const drawerClose = document.getElementById('nav-drawer-close');
+
+        function setDrawer(open) {
+          if (!drawer || !menuBtn) return;
+          drawer.classList.toggle('is-open', open);
+          drawer.setAttribute('aria-hidden', String(!open));
+          menuBtn.setAttribute('aria-expanded', String(open));
+          document.body.style.overflow = open ? 'hidden' : '';
+          window.dispatchEvent(new CustomEvent('metrodens:overlay', { detail: { open } }));
+        }
+
+        if (menuBtn) menuBtn.addEventListener('click', () => setDrawer(true));
+        if (drawerClose) drawerClose.addEventListener('click', () => setDrawer(false));
+
+        // Shared Order Modal
+        const modal = document.getElementById('order-modal');
+        const modalClose = document.getElementById('order-modal-close');
+        const modalPlanName = document.getElementById('modal-plan-name');
+        const modalPlanDuration = document.getElementById('modal-plan-duration');
+        const modalPlanPrice = document.getElementById('modal-plan-price');
+        const modalTgCta = document.getElementById('modal-tg-cta');
+        const modalWaCta = document.getElementById('modal-wa-cta');
+
+        function openOrderModal(name, duration, price, quota) {
+          if (!modal) return;
+          if (modalPlanName) modalPlanName.textContent = `${name} (${quota})`;
+          if (modalPlanDuration) modalPlanDuration.textContent = `${duration} · All 5 Sri Lankan ISPs`;
+          if (modalPlanPrice) modalPlanPrice.textContent = `Rs. ${price}`;
+          if (modalTgCta) modalTgCta.setAttribute('href', tgBotUrl);
+          if (modalWaCta) {
+            const msg = `Hi Metro Dens VPN, I want to order ${name} (${quota} / ${duration} - Rs. ${price})`;
+            modalWaCta.setAttribute('href', `https://wa.me/${waNumber}?text=${encodeURIComponent(msg)}`);
+          }
+          modal.classList.add('is-open');
+          modal.setAttribute('aria-hidden', 'false');
+          document.body.style.overflow = 'hidden';
+          window.dispatchEvent(new CustomEvent('metrodens:overlay', { detail: { open: true } }));
+        }
+
+        function closeOrderModal() {
+          if (!modal) return;
+          modal.classList.remove('is-open');
+          modal.setAttribute('aria-hidden', 'true');
+          document.body.style.overflow = '';
+          window.dispatchEvent(new CustomEvent('metrodens:overlay', { detail: { open: false } }));
+        }
+
+        document.addEventListener('click', (e) => {
+          const trigger = e.target && e.target.closest ? e.target.closest('[data-order-plan]') : null;
+          if (!trigger) return;
+          e.preventDefault();
+          openOrderModal(
+            trigger.getAttribute('data-plan-name') || 'VIP Monthly',
+            trigger.getAttribute('data-plan-duration') || '30 Days',
+            trigger.getAttribute('data-plan-price') || '450',
+            trigger.getAttribute('data-plan-quota') || 'Unlimited'
+          );
+        });
+
+        if (modalClose) modalClose.addEventListener('click', closeOrderModal);
+        if (modal) {
+          modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeOrderModal();
+          });
+        }
+
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') {
+            if (modal && modal.classList.contains('is-open')) closeOrderModal();
+            if (drawer && drawer.classList.contains('is-open')) setDrawer(false);
+          }
+        });
+      })();
+    </script>
+  </body>
+</html>

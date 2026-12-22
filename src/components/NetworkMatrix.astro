@@ -1,0 +1,151 @@
+---
+import { ISP_NETWORKS } from '../data/networks';
+
+interface Props {
+  detailed?: boolean;
+  idPrefix?: string;
+}
+
+const { detailed = false, idPrefix = 'net' } = Astro.props;
+---
+
+<div class="network-matrix" data-network-matrix>
+  <div class="tab-bar" role="tablist" aria-label="Filter by Sri Lankan ISP">
+    <button
+      type="button"
+      class="tab-btn is-active"
+      role="tab"
+      aria-selected="true"
+      data-isp-filter="all"
+      id={`${idPrefix}-tab-all`}
+    >
+      All ISPs
+    </button>
+    {ISP_NETWORKS.map((isp) => (
+      <button
+        type="button"
+        class="tab-btn"
+        role="tab"
+        aria-selected="false"
+        data-isp-filter={isp.id}
+        id={`${idPrefix}-tab-${isp.id}`}
+      >
+        {isp.shortName}
+      </button>
+    ))}
+  </div>
+
+  <div class:list={['networks-grid', { 'networks-grid--detailed': detailed }]}>
+    {ISP_NETWORKS.map((isp) => (
+      <article class="surface-card network-card" data-isp-card={isp.id}>
+        <div>
+          <div class="network-card__head">
+            <h3 class="heading-md">{isp.name}</h3>
+            <span class="network-card__count">
+              {isp.packages.length} {isp.packages.length === 1 ? 'PACK' : 'PACKS'}
+            </span>
+          </div>
+          <p class="network-card__summary">{isp.summary}</p>
+
+          <ul class="pkg-list" style="margin-top: 18px;">
+            {isp.packages.map((pkg) => (
+              <li class="pkg-item">
+                <div class="pkg-row">
+                  <span class="pkg-row__name">{pkg.name}</span>
+                  <span class="pkg-row__code">{pkg.codes}</span>
+                </div>
+                {detailed && (
+                  <div class="pkg-detail">
+                    <div class="pkg-detail__meta mono">
+                      {pkg.transport} &middot; {pkg.deviceSupport}
+                    </div>
+                    {pkg.note && <p class="pkg-detail__note">{pkg.note}</p>}
+                  </div>
+                )}
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="network-card__foot">
+          <div class="tag-row">
+            {isp.stackTags.map((tag) => (
+              <span class="tech-tag">{tag}</span>
+            ))}
+          </div>
+          {detailed && (
+            <button
+              type="button"
+              class="btn btn--crimson btn--sm"
+              style="margin-top: 16px; width: 100%;"
+              data-order-plan
+              data-plan-name={`${isp.shortName} VIP`}
+              data-plan-duration="30 Days"
+              data-plan-price="450"
+              data-plan-quota="Unlimited"
+            >
+              Order {isp.shortName} Config
+            </button>
+          )}
+        </div>
+      </article>
+    ))}
+  </div>
+</div>
+
+<style>
+  .networks-grid--detailed {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .pkg-item {
+    display: grid;
+    gap: 5px;
+  }
+
+  .pkg-detail {
+    padding-left: 10px;
+    border-left: 1px solid rgba(255, 30, 58, 0.28);
+  }
+
+  .pkg-detail__meta {
+    font-size: 11.5px;
+    color: var(--text-muted);
+  }
+
+  .pkg-detail__note {
+    margin-top: 4px;
+    font-size: 12.5px;
+    color: var(--text-secondary);
+  }
+
+  @media (max-width: 820px) {
+    .networks-grid--detailed {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<script is:inline>
+  document.querySelectorAll('[data-network-matrix]').forEach((root) => {
+    if (root.dataset.bound === '1') return;
+    root.dataset.bound = '1';
+    const tabs = root.querySelectorAll('[data-isp-filter]');
+    const cards = root.querySelectorAll('[data-isp-card]');
+
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const filter = tab.getAttribute('data-isp-filter');
+        tabs.forEach((t) => {
+          const active = t === tab;
+          t.classList.toggle('is-active', active);
+          t.setAttribute('aria-selected', String(active));
+        });
+        cards.forEach((card) => {
+          const id = card.getAttribute('data-isp-card');
+          card.hidden = filter !== 'all' && id !== filter;
+        });
+      });
+    });
+  });
+</script>

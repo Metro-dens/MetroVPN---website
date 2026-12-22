@@ -1,0 +1,66 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import NetworkMatrix from '../components/NetworkMatrix.astro';
+import { LINKS } from '../data/links';
+import { withBase } from '../utils/url';
+---
+
+<BaseLayout
+  title="Supported Sri Lankan Networks — Metro Dens VPN"
+  description="Full ISP package compatibility matrix for Dialog Zoom & TikTok, Mobitel Zoom IPv6, SLT Fiber Meet Max & Netflix, Hutch, and Airtel."
+  canonicalPath="/networks"
+>
+  <main class="subpage-main">
+    <section class="section section--no-border">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">03 // SUPPORTED NETWORKS</span>
+          <h1 class="heading-xl">Sri Lankan ISP Compatibility Matrix.</h1>
+          <p class="lead">
+            Verify your exact SIM or router package before ordering so your tunnel matches the
+            zero-rated transport and never touches your Anytime Data balance.
+          </p>
+        </div>
+
+        <NetworkMatrix detailed={true} idPrefix="page-net" />
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">IMPORTANT ISP NOTES</span>
+          <h2 class="heading-lg">Avoid Common Package Traps.</h2>
+        </div>
+
+        <div style="display: grid; gap: 16px;">
+          <div class="callout">
+            <strong>Dialog TikTok Warning (Rs. 277 vs Rs. 297 / 997):</strong> Dialog's Rs. 277
+            TikTok package is capped at <strong>15 GB</strong> by Dialog — once 15 GB runs out,
+            Anytime Data will drain. Always activate <strong>Rs. 297</strong> or
+            <strong>Rs. 997</strong> for truly unlimited TikTok bypass.
+          </div>
+          <div class="callout">
+            <strong>Mobitel Zoom (Rs. 222 / 874) Requires IPv6:</strong> Mobitel drops direct IPv4
+            traffic to foreign VPS IPs when Anytime Data is 0 MB. Android users must enable
+            <strong>IPv4/IPv6</strong> in APN settings; paid VIP iPhone users automatically receive
+            a one-time Safari <code>.mobileconfig</code> IPv6 profile.
+          </div>
+          <div class="callout">
+            <strong>iPhone over Zero-Balance Dialog Router Wi-Fi:</strong> Because a zero-balance
+            router triggers iOS's "No Internet" badge, iPhone may silently fall back to Mobile Data
+            (causing timeouts). Turn on <strong>Airplane Mode → then Wi-Fi ON</strong> before
+            connecting V2Box or Streisand.
+          </div>
+        </div>
+
+        <div class="btn-group" style="margin-top: 32px;">
+          <a href={withBase('/setup')} class="btn btn--primary">Read Device Setup Guides &rarr;</a>
+          <a href={LINKS.telegramBot} target="_blank" rel="noopener noreferrer" class="btn btn--crimson">
+            Order in Telegram Bot
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+</BaseLayout>

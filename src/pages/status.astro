@@ -1,0 +1,120 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { LINKS } from '../data/links';
+
+const SERVICES = [
+  {
+    name: 'SG-01 Primary Node (Singapore)',
+    detail: 'Linode SG2 · Xray VLESS / Trojan / WS+TLS / Native ECH',
+    region: 'ap-southeast (SG)',
+    status: 'OPERATIONAL',
+  },
+  {
+    name: 'SG-02 Secondary Node (Singapore)',
+    detail: 'AWS Lightsail SG · SLT Fiber & Dialog Router Dedicated Routes',
+    region: 'ap-southeast-1 (SG)',
+    status: 'OPERATIONAL',
+  },
+  {
+    name: 'Mobitel ALL-IP IPv6 Edge',
+    detail: 'Cloudflare IPv6 WebSocket+TLS + One-Time iOS .mobileconfig Endpoint',
+    region: 'Global Anycast IPv6',
+    status: 'OPERATIONAL',
+  },
+  {
+    name: 'Telegram Automated Bot',
+    detail: `${LINKS.telegramBotHandle} · Instant Order, Renewal & Referral Engine`,
+    region: '24/7 Automated',
+    status: 'OPERATIONAL',
+  },
+  {
+    name: 'WhatsApp Automated Bot',
+    detail: `${LINKS.whatsappDisplay} · iOS/Android Auto-Detect & Usage Alerts`,
+    region: '24/7 Automated',
+    status: 'OPERATIONAL',
+  },
+];
+
+const CHANGELOG = [
+  {
+    date: 'DEC 2026',
+    title: 'Dialog Zoom Port 52 WS+TLS Production Rollout',
+    desc: 'Migrated Dialog SIM 724/224 bypass across both Telegram & WhatsApp bots to verified Port 52 WebSocket+TLS with zero Anytime Data deduction.',
+  },
+  {
+    date: 'DEC 2026',
+    title: 'Native Xray ECH Support Live on SG-01',
+    desc: 'Upgraded Xray core with native Encrypted Client Hello (ECH) for next-gen Dialog FunBlaster & Social stealth tunnels.',
+  },
+  {
+    date: 'DEC 2026',
+    title: 'Anti-Sharing One-Time iOS .mobileconfig Provisioning',
+    desc: 'Paid VIP Mobitel Zoom iOS orders now automatically receive a Safari-only watermarked IPv6 profile (15-min TTL, max 2 downloads).',
+  },
+];
+---
+
+<BaseLayout
+  title="Infrastructure & Node Status — Metro Dens VPN"
+  description="Live operational overview for Metro Dens Singapore SG-01/SG-02 VPN nodes, Mobitel IPv6 edge, and automated Telegram & WhatsApp bots."
+  canonicalPath="/status"
+>
+  <main class="subpage-main">
+    <section class="section section--no-border">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">06 // SERVER STATUS</span>
+          <h1 class="heading-xl">Infrastructure &amp; Node Status.</h1>
+          <p class="lead">
+            Real-time operational overview of our Singapore tunnel nodes, IPv6 edge, and automated
+            order bots. Live announcements are also posted in
+            <a href={LINKS.telegramChannel} target="_blank" rel="noopener noreferrer" class="text-crimson mono">
+              {LINKS.telegramChannelHandle}
+            </a>.
+          </p>
+        </div>
+
+        <div style="display: grid; gap: 14px;">
+          {SERVICES.map((svc) => (
+            <article class="surface-card" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 22px 26px;">
+              <div>
+                <h2 class="heading-md">{svc.name}</h2>
+                <p style="margin-top: 4px; color: var(--text-secondary); font-size: 13.5px;">
+                  {svc.detail}
+                </p>
+              </div>
+              <div style="display: flex; align-items: center; gap: 20px;">
+                <span class="mono" style="font-size: 12px; color: var(--text-muted);">{svc.region}</span>
+                <span class="status-label">
+                  <span class="status-dot"></span>
+                  {svc.status}
+                </span>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">NETWORK CHANGELOG</span>
+          <h2 class="heading-lg">Recent Infrastructure Upgrades.</h2>
+        </div>
+
+        <div class="steps-grid">
+          {CHANGELOG.map((item) => (
+            <article class="surface-card">
+              <div class="step-num">{item.date}</div>
+              <h3 class="heading-md">{item.title}</h3>
+              <p style="margin-top: 10px; color: var(--text-secondary); font-size: 14px;">
+                {item.desc}
+              </p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  </main>
+</BaseLayout>

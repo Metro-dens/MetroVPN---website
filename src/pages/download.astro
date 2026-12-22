@@ -1,0 +1,117 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { LINKS } from '../data/links';
+import { withBase } from '../utils/url';
+---
+
+<BaseLayout
+  title="Download VPN Apps — Metro Dens VPN"
+  description="Download the official MetroVPN Android app (.mv one-tap import) alongside verified V2Box, Streisand, v2rayNG, and v2rayN clients."
+  canonicalPath="/download"
+>
+  <main class="subpage-main">
+    <section class="section section--no-border">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">05 // DOWNLOAD HUB</span>
+          <h1 class="heading-xl">Verified Client Apps.</h1>
+          <p class="lead">
+            Use our official MetroVPN Android client for effortless one-tap <code class="mono text-crimson">.mv</code>
+            imports, or grab verified open-source / App Store clients for iOS and desktop.
+          </p>
+        </div>
+
+        <article class="surface-card surface-card--featured" style="margin-bottom: 24px;">
+          <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px;">
+            <div style="max-width: 620px;">
+              <span class="eyebrow" style="margin-bottom: 8px;">
+                OFFICIAL ANDROID CLIENT &middot; VERSION {LINKS.androidAppVersion} &middot; {LINKS.androidPackageId}
+              </span>
+              <h2 class="heading-lg">MetroVPN for Android</h2>
+              <p style="margin-top: 10px; color: var(--text-secondary);">
+                Built specifically for Metro Dens subscribers: native <code class="mono">.mv</code>
+                file import straight from Telegram/WhatsApp, strict TLS peer-cert verification
+                (<code class="mono">vcn</code>), built-in Xray core, and split tunneling.
+              </p>
+            </div>
+            <div class="btn-group">
+              <a
+                href={LINKS.androidApkUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn--primary"
+                id="download-metrovpn-apk"
+              >
+                Get MetroVPN APK &rarr;
+              </a>
+              <a href={withBase('/setup')} class="btn btn--outline">
+                Install Guide
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <div class="two-col-grid">
+          <article class="surface-card">
+            <span class="eyebrow" style="margin-bottom: 8px;">IOS &middot; RECOMMENDED</span>
+            <h2 class="heading-md">V2Box (App Store)</h2>
+            <p style="margin-top: 8px; color: var(--text-secondary); font-size: 14px;">
+              Clean VLESS, Trojan, WebSocket, and ECH support for iPhone &amp; iPad. Supports
+              <strong>Include All Networks</strong> for zero-balance push notifications.
+            </p>
+            <div style="margin-top: 18px;">
+              <a href={LINKS.clients.v2boxIos} target="_blank" rel="noopener noreferrer" class="btn btn--crimson btn--sm" id="dl-v2box">
+                Open App Store &rarr;
+              </a>
+            </div>
+          </article>
+
+          <article class="surface-card">
+            <span class="eyebrow" style="margin-bottom: 8px;">IOS &middot; FREE ALTERNATIVE</span>
+            <h2 class="heading-md">Streisand (App Store)</h2>
+            <p style="margin-top: 8px; color: var(--text-secondary); font-size: 14px;">
+              Lightweight, free iOS Xray client with strong VLESS + IPv6 support for Mobitel Zoom
+              and Dialog packages.
+            </p>
+            <div style="margin-top: 18px;">
+              <a href={LINKS.clients.streisandIos} target="_blank" rel="noopener noreferrer" class="btn btn--crimson btn--sm" id="dl-streisand">
+                Open App Store &rarr;
+              </a>
+            </div>
+          </article>
+
+          <article class="surface-card">
+            <span class="eyebrow" style="margin-bottom: 8px;">ANDROID &middot; ALTERNATIVE</span>
+            <h2 class="heading-md">v2rayNG (GitHub Releases)</h2>
+            <p style="margin-top: 8px; color: var(--text-secondary); font-size: 14px;">
+              Open-source Android Xray client for users who prefer raw <code class="mono">vless://</code>
+              and <code class="mono">trojan://</code> URI management.
+            </p>
+            <div style="margin-top: 18px;">
+              <a href={LINKS.clients.v2rayNgAndroid} target="_blank" rel="noopener noreferrer" class="btn btn--outline btn--sm" id="dl-v2rayng">
+                GitHub Releases &rarr;
+              </a>
+            </div>
+          </article>
+
+          <article class="surface-card">
+            <span class="eyebrow" style="margin-bottom: 8px;">WINDOWS &middot; MACOS &middot; LINUX</span>
+            <h2 class="heading-md">v2rayN &amp; Hiddify</h2>
+            <p style="margin-top: 8px; color: var(--text-secondary); font-size: 14px;">
+              Desktop Xray clients with System Proxy and full-device TUN mode for SLT Fiber, gaming,
+              and streaming.
+            </p>
+            <div class="btn-group" style="margin-top: 18px;">
+              <a href={LINKS.clients.v2rayNWindows} target="_blank" rel="noopener noreferrer" class="btn btn--outline btn--sm" id="dl-v2rayn">
+                v2rayN (Win) &rarr;
+              </a>
+              <a href={LINKS.clients.hiddifyAll} target="_blank" rel="noopener noreferrer" class="btn btn--outline btn--sm" id="dl-hiddify">
+                Hiddify (All) &rarr;
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+</BaseLayout>

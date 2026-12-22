@@ -1,0 +1,157 @@
+---
+import { DATA_PLANS, VIP_PLANS } from '../data/plans';
+
+interface Props {
+  idPrefix?: string;
+}
+
+const { idPrefix = 'pricing' } = Astro.props;
+---
+
+<div class="pricing-module" data-pricing-module>
+  <div class="tab-bar" role="tablist" aria-label="Choose plan category">
+    <button
+      type="button"
+      class="tab-btn is-active"
+      role="tab"
+      aria-selected="true"
+      data-pricing-tab="vip"
+      id={`${idPrefix}-tab-vip`}
+    >
+      Unlimited VIP Plans
+    </button>
+    <button
+      type="button"
+      class="tab-btn"
+      role="tab"
+      aria-selected="false"
+      data-pricing-tab="data"
+      id={`${idPrefix}-tab-data`}
+    >
+      30-Day Data Packs (100–500 GB)
+    </button>
+  </div>
+
+  <!-- VIP UNLIMITED PANEL -->
+  <div class="pricing-panel" data-pricing-panel="vip" role="tabpanel">
+    <div class="vip-grid">
+      {VIP_PLANS.map((plan) => (
+        <article
+          class:list={['surface-card', 'plan-card', { 'surface-card--featured': plan.featured }]}
+        >
+          <div>
+            <div class="plan-card__top">
+              <h3 class="heading-md">{plan.name}</h3>
+              {plan.badge && <span class="plan-badge">{plan.badge}</span>}
+            </div>
+
+            <div class="plan-price-row">
+              <span class="plan-currency">Rs.</span>
+              <span class="plan-price">{plan.price}</span>
+            </div>
+            <div class="plan-meta">
+              {plan.quota} &middot; {plan.duration}
+            </div>
+
+            <ul class="plan-features">
+              {plan.highlights.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+          </div>
+
+          <button
+            type="button"
+            class:list={['btn', plan.featured ? 'btn--primary' : 'btn--crimson']}
+            style="width: 100%;"
+            id={`${idPrefix}-order-${plan.id}`}
+            data-order-plan
+            data-plan-name={plan.name}
+            data-plan-duration={plan.duration}
+            data-plan-price={plan.price}
+            data-plan-quota={plan.quota}
+          >
+            Order {plan.name}
+          </button>
+        </article>
+      ))}
+    </div>
+  </div>
+
+  <!-- DATA PACKS PANEL -->
+  <div class="pricing-panel" data-pricing-panel="data" role="tabpanel" hidden>
+    <div class="data-table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Plan</th>
+            <th>Data Quota</th>
+            <th>Validity</th>
+            <th>Networks</th>
+            <th>Price (LKR)</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          {DATA_PLANS.map((plan) => (
+            <tr>
+              <td class="mono" style="font-weight: 700; color: var(--text-primary);">
+                {plan.name}
+                {plan.badge && (
+                  <span class="plan-badge" style="margin-left: 10px;">
+                    {plan.badge}
+                  </span>
+                )}
+              </td>
+              <td class="mono text-crimson" style="font-weight: 700;">{plan.quota}</td>
+              <td class="mono" style="color: var(--text-secondary);">{plan.duration}</td>
+              <td style="color: var(--text-secondary); font-size: 13.5px;">
+                Dialog &middot; Mobitel &middot; SLT &middot; Hutch &middot; Airtel
+              </td>
+              <td class="mono" style="font-size: 17px; font-weight: 800; color: var(--text-primary);">
+                Rs. {plan.price}
+              </td>
+              <td>
+                <button
+                  type="button"
+                  class="btn btn--crimson btn--sm"
+                  id={`${idPrefix}-order-${plan.id}`}
+                  data-order-plan
+                  data-plan-name={plan.name}
+                  data-plan-duration={plan.duration}
+                  data-plan-price={plan.price}
+                  data-plan-quota={plan.quota}
+                >
+                  Order Now
+                </button>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script is:inline>
+  document.querySelectorAll('[data-pricing-module]').forEach((root) => {
+    if (root.dataset.bound === '1') return;
+    root.dataset.bound = '1';
+    const tabs = root.querySelectorAll('[data-pricing-tab]');
+    const panels = root.querySelectorAll('[data-pricing-panel]');
+
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const key = tab.getAttribute('data-pricing-tab');
+        tabs.forEach((t) => {
+          const active = t === tab;
+          t.classList.toggle('is-active', active);
+          t.setAttribute('aria-selected', String(active));
+        });
+        panels.forEach((panel) => {
+          panel.hidden = panel.getAttribute('data-pricing-panel') !== key;
+        });
+      });
+    });
+  });
+</script>

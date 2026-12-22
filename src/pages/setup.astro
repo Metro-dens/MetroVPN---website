@@ -1,0 +1,256 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { LINKS } from '../data/links';
+import { withBase } from '../utils/url';
+---
+
+<BaseLayout
+  title="Setup Guides — Metro Dens VPN"
+  description="Step-by-step setup instructions for MetroVPN Android (.mv), v2rayNG, iOS V2Box & Streisand, Mobitel iOS IPv6 profile, and Windows v2rayN."
+  canonicalPath="/setup"
+>
+  <main class="subpage-main">
+    <section class="section section--no-border">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">04 // SETUP GUIDES</span>
+          <h1 class="heading-xl">Connect in 60 Seconds.</h1>
+          <p class="lead">
+            Select your device below for exact import instructions and zero-balance SIM
+            troubleshooting fixes.
+          </p>
+        </div>
+
+        <div data-setup-tabs>
+          <div class="tab-bar" role="tablist" aria-label="Select platform">
+            <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" data-setup-tab="android-mv" id="setup-tab-android-mv">
+              Android (MetroVPN App)
+            </button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-setup-tab="android-ng" id="setup-tab-android-ng">
+              Android (v2rayNG)
+            </button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-setup-tab="ios" id="setup-tab-ios">
+              iPhone / iPad (iOS)
+            </button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-setup-tab="mobitel-ios" id="setup-tab-mobitel-ios">
+              Mobitel Zoom iOS IPv6
+            </button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-setup-tab="desktop" id="setup-tab-desktop">
+              Windows &amp; Routers
+            </button>
+          </div>
+
+          <!-- ANDROID METROVPN -->
+          <div class="setup-panel" data-setup-panel="android-mv" role="tabpanel">
+            <div class="steps-grid">
+              <article class="surface-card">
+                <div class="step-num">STEP 01</div>
+                <h2 class="heading-md">Install MetroVPN v{LINKS.androidAppVersion}</h2>
+                <p style="margin-top: 10px; color: var(--text-secondary); font-size: 14.5px;">
+                  Download and install the official MetroVPN Android APK from our
+                  <a href={withBase('/download')} class="text-crimson mono">Download Hub</a>.
+                </p>
+              </article>
+              <article class="surface-card">
+                <div class="step-num">STEP 02</div>
+                <h2 class="heading-md">Tap Your .mv File</h2>
+                <p style="margin-top: 10px; color: var(--text-secondary); font-size: 14.5px;">
+                  When our Telegram or WhatsApp bot sends your <code class="mono text-crimson">.mv</code>
+                  config file, tap it once and open with <strong>MetroVPN</strong>. All SNI and
+                  strict TLS (<code class="mono">vcn</code>) settings load automatically.
+                </p>
+              </article>
+              <article class="surface-card">
+                <div class="step-num">STEP 03</div>
+                <h2 class="heading-md">Tap Connect</h2>
+                <p style="margin-top: 10px; color: var(--text-secondary); font-size: 14.5px;">
+                  Press Connect, grant Android VPN permission on first run, and verify latency
+                  directly inside the app.
+                </p>
+              </article>
+            </div>
+          </div>
+
+          <!-- ANDROID V2RAYNG -->
+          <div class="setup-panel" data-setup-panel="android-ng" role="tabpanel" hidden>
+            <div class="steps-grid">
+              <article class="surface-card">
+                <div class="step-num">STEP 01</div>
+                <h2 class="heading-md">Copy VLESS / Trojan URI</h2>
+                <p style="margin-top: 10px; color: var(--text-secondary); font-size: 14.5px;">
+                  Copy the full <code class="mono">vless://</code> or <code class="mono">trojan://</code>
+                  config string sent by the bot.
+                </p>
+              </article>
+              <article class="surface-card">
+                <div class="step-num">STEP 02</div>
+                <h2 class="heading-md">Import From Clipboard</h2>
+                <p style="margin-top: 10px; color: var(--text-secondary); font-size: 14.5px;">
+                  Open <strong>v2rayNG</strong> → tap <strong>+</strong> (top right) →
+                  <strong>Import config from Clipboard</strong>.
+                </p>
+              </article>
+              <article class="surface-card">
+                <div class="step-num">STEP 03</div>
+                <h2 class="heading-md">Connect &amp; Test Delay</h2>
+                <p style="margin-top: 10px; color: var(--text-secondary); font-size: 14.5px;">
+                  Select the imported profile, tap the circular connect button at the bottom, and
+                  tap the bottom bar to verify real connection delay.
+                </p>
+              </article>
+            </div>
+          </div>
+
+          <!-- IOS V2BOX / STREISAND -->
+          <div class="setup-panel" data-setup-panel="ios" role="tabpanel" hidden>
+            <div class="steps-grid">
+              <article class="surface-card">
+                <div class="step-num">STEP 01</div>
+                <h2 class="heading-md">Install V2Box or Streisand</h2>
+                <p style="margin-top: 10px; color: var(--text-secondary); font-size: 14.5px;">
+                  Install <strong>V2Box</strong> or <strong>Streisand</strong> (free on the Apple
+                  App Store) from our <a href={withBase('/download')} class="text-crimson mono">Downloads</a> page.
+                </p>
+              </article>
+              <article class="surface-card">
+                <div class="step-num">STEP 02</div>
+                <h2 class="heading-md">Import URI &amp; Check TLS</h2>
+                <p style="margin-top: 10px; color: var(--text-secondary); font-size: 14.5px;">
+                  Copy the URI from the bot → in V2Box go to <strong>Configs → + → Import v2ray uri
+                  from clipboard</strong>. Ensure <strong>Allow Insecure</strong> is enabled when
+                  using spoofed SNI configs on iOS.
+                </p>
+              </article>
+              <article class="surface-card">
+                <div class="step-num">STEP 03</div>
+                <h2 class="heading-md">Enable Include All Networks</h2>
+                <p style="margin-top: 10px; color: var(--text-secondary); font-size: 14.5px;">
+                  In V2Box / Streisand settings, switch ON <strong>Include All Networks</strong> →
+                  toggle Airplane Mode for 5 seconds → reconnect VPN. This ensures WhatsApp &amp;
+                  iOS Push Notifications arrive on zero-balance SIMs.
+                </p>
+              </article>
+            </div>
+          </div>
+
+          <!-- MOBITEL IOS IPV6 -->
+          <div class="setup-panel" data-setup-panel="mobitel-ios" role="tabpanel" hidden>
+            <div class="steps-grid">
+              <article class="surface-card">
+                <div class="step-num">STEP 01</div>
+                <h2 class="heading-md">Open Link in Safari Only</h2>
+                <p style="margin-top: 10px; color: var(--text-secondary); font-size: 14.5px;">
+                  Paid VIP Mobitel Zoom iOS orders include a private one-time
+                  <code class="mono text-crimson">.mobileconfig</code> link (15-min expiry). Open it
+                  strictly in <strong>iPhone Safari</strong> and tap <strong>Allow</strong>.
+                </p>
+              </article>
+              <article class="surface-card">
+                <div class="step-num">STEP 02</div>
+                <h2 class="heading-md">Install APN Profile</h2>
+                <p style="margin-top: 10px; color: var(--text-secondary); font-size: 14.5px;">
+                  Go to <strong>Settings → General → VPN &amp; Device Management</strong> → tap the
+                  downloaded Metro Dens IPv6 profile → tap <strong>Install</strong> and enter your
+                  iPhone passcode.
+                </p>
+              </article>
+              <article class="surface-card">
+                <div class="step-num">STEP 03</div>
+                <h2 class="heading-md">Reset Cellular &amp; Connect</h2>
+                <p style="margin-top: 10px; color: var(--text-secondary); font-size: 14.5px;">
+                  Toggle <strong>Airplane Mode ON for 10 seconds → OFF</strong> so Mobitel assigns
+                  an IPv6 address, then connect your <code class="mono">mzoom.metrodens.site</code>
+                  config in V2Box or Streisand.
+                </p>
+              </article>
+            </div>
+          </div>
+
+          <!-- DESKTOP / ROUTERS -->
+          <div class="setup-panel" data-setup-panel="desktop" role="tabpanel" hidden>
+            <div class="steps-grid">
+              <article class="surface-card">
+                <div class="step-num">STEP 01</div>
+                <h2 class="heading-md">Install v2rayN or Hiddify</h2>
+                <p style="margin-top: 10px; color: var(--text-secondary); font-size: 14.5px;">
+                  Download <strong>v2rayN</strong> (Windows) or <strong>Hiddify</strong>
+                  (Windows/macOS/Linux) from our <a href={withBase('/download')} class="text-crimson mono">Downloads</a> page.
+                </p>
+              </article>
+              <article class="surface-card">
+                <div class="step-num">STEP 02</div>
+                <h2 class="heading-md">Paste Config (Ctrl + V)</h2>
+                <p style="margin-top: 10px; color: var(--text-secondary); font-size: 14.5px;">
+                  Copy your VLESS URI from Telegram Web / WhatsApp Web, click inside v2rayN, and
+                  press <code class="mono">Ctrl + V</code> to import instantly.
+                </p>
+              </article>
+              <article class="surface-card">
+                <div class="step-num">STEP 03</div>
+                <h2 class="heading-md">Enable System Proxy or TUN</h2>
+                <p style="margin-top: 10px; color: var(--text-secondary); font-size: 14.5px;">
+                  Set System Proxy (for browsers) or turn on <strong>TUN Mode</strong> (for PC games
+                  and full-system routing). For OpenWrt / Passwall routers, import the same VLESS URI.
+                </p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">QUICK TROUBLESHOOTING</span>
+          <h2 class="heading-lg">Fix 95% of Connection Issues Fast.</h2>
+        </div>
+
+        <div style="display: grid; gap: 16px;">
+          <div class="callout">
+            <strong>iPhone shows "Timeout" on Dialog Router Wi-Fi:</strong> Turn on
+            <strong>Airplane Mode → then Wi-Fi ON</strong> (so iOS doesn't fall back to your mobile
+            SIM when the router has 0 MB Anytime Data), disable <em>Limit IP Address Tracking</em>
+            under Wi-Fi settings, and confirm <strong>Allow Insecure = ON</strong> in V2Box.
+          </div>
+          <div class="callout">
+            <strong>Connected but 0 KB download / no pages load:</strong> Double-check that your
+            active SIM package matches the exact config you ordered (e.g., Dialog Zoom vs FunBlaster)
+            and that your device clock is set to <strong>Automatic Date &amp; Time</strong>.
+          </div>
+          <div class="callout">
+            <strong>Need Live Help?</strong> Message our Sri Lankan admin directly on Telegram
+            (<a href={LINKS.adminSupport} target="_blank" rel="noopener noreferrer" class="text-crimson mono">{LINKS.adminSupportHandle}</a>)
+            or WhatsApp (<a href={LINKS.whatsappBot} target="_blank" rel="noopener noreferrer" class="text-crimson mono">{LINKS.whatsappDisplay}</a>).
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</BaseLayout>
+
+<style>
+  .setup-panel[hidden] {
+    display: none;
+  }
+</style>
+
+<script is:inline>
+  document.querySelectorAll('[data-setup-tabs]').forEach((root) => {
+    const tabs = root.querySelectorAll('[data-setup-tab]');
+    const panels = root.querySelectorAll('[data-setup-panel]');
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const key = tab.getAttribute('data-setup-tab');
+        tabs.forEach((t) => {
+          const active = t === tab;
+          t.classList.toggle('is-active', active);
+          t.setAttribute('aria-selected', String(active));
+        });
+        panels.forEach((p) => {
+          p.hidden = p.getAttribute('data-setup-panel') !== key;
+        });
+      });
+    });
+  });
+</script>
